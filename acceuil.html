@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cabinet Dentaire Benali — Excellence & Soin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:        #0D3B3B;
+      --teal-mid:    #1A5252;
+      --teal-light:  #2E7070;
+      --gold:        #C9A86C;
+      --gold-light:  #E2C99A;
+      --gold-pale:   #F5EDD8;
+      --cream:       #FDFAF5;
+      --white:       #FFFFFF;
+      --text:        #1A2C2C;
+      --muted:       #6B8080;
+      --border:      #E4DDD0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      padding: 0 60px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(13,59,59,.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,108,.18);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 42px; height: 42px;
+      background: linear-gradient(135deg, var(--gold), #a87d42);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+
+    .nav-logo-text { font-family: 'Playfair Display', serif; }
+    .nav-logo-name { font-size: 17px; font-weight: 700; color: var(--white); }
+    .nav-logo-sub  { font-size: 10.5px; color: var(--gold-light); letter-spacing: .08em; text-transform: uppercase; }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,.72);
+      text-decoration: none;
+      letter-spacing: .03em;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover { color: var(--gold-light); }
+
+    .nav-cta {
+      padding: 10px 26px;
+      background: var(--gold);
+      color: var(--teal) !important;
+      border-radius: 8px;
+      font-weight: 700 !important;
+      color: var(--teal);
+      transition: background .2s, transform .2s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 74px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 55%, #1e4a4a 100%);
+      clip-path: polygon(0 0, 58% 0, 48% 100%, 0 100%);
+      z-index: 0;
+    }
+
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(201,168,108,.12) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(201,168,108,.06) 0%, transparent 40%);
+    }
+
+    /* decorative circles */
+    .hero-circle {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,108,.15);
+      pointer-events: none;
+    }
+
+    .hero-circle-1 { width: 520px; height: 520px; top: 50%; left: 26%; transform: translate(-50%,-50%); }
+    .hero-circle-2 { width: 340px; height: 340px; top: 50%; left: 26%; transform: translate(-50%,-50%); border-color: rgba(201,168,108,.25); }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      padding: 80px 60px 80px 80px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,108,.15);
+      border: 1px solid rgba(201,168,108,.3);
+      color: var(--gold-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 30px;
+      margin-bottom: 30px;
+      animation: fadeUp .7s ease .1s both;
+    }
+
+    .hero-tag::before { content: '✦'; font-size: 9px; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 58px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.08;
+      margin-bottom: 24px;
+      animation: fadeUp .7s ease .2s both;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(255,255,255,.72);
+      max-width: 440px;
+      margin-bottom: 40px;
+      animation: fadeUp .7s ease .3s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: fadeUp .7s ease .4s both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      background: var(--gold);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 14.5px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all .25s;
+      box-shadow: 0 6px 24px rgba(201,168,108,.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(201,168,108,.45);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border: 1.5px solid rgba(255,255,255,.35);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 14.5px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all .25s;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold-light);
+      color: var(--gold-light);
+      background: rgba(201,168,108,.06);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 52px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      animation: fadeUp .7s ease .5s both;
+    }
+
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* HERO RIGHT — image mosaic */
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      padding: 100px 80px 100px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-mosaic {
+      position: relative;
+      width: 420px;
+      height: 480px;
+      animation: fadeUp .9s ease .35s both;
+    }
+
+    .mosaic-card {
+      position: absolute;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(13,59,59,.22);
+    }
+
+    .mosaic-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* SVG placeholder images using inline patterns */
+    .img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      background: linear-gradient(135deg, var(--teal-mid), var(--teal-light));
+    }
+
+    .mosaic-card-1 { width: 240px; height: 300px; top: 0; left: 0; }
+    .mosaic-card-2 { width: 175px; height: 200px; top: 30px; right: 0; border-radius: 16px; }
+    .mosaic-card-3 { width: 175px; height: 155px; bottom: 0; right: 0; border-radius: 16px; }
+
+    .mosaic-badge {
+      position: absolute;
+      bottom: 40px;
+      left: -20px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 12px 36px rgba(13,59,59,.18);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .mosaic-badge-icon { font-size: 28px; }
+    .mosaic-badge-text { font-size: 12px; font-weight: 700; color: var(--teal); }
+    .mosaic-badge-sub  { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    /* ── ABOUT SECTION ── */
+    .section {
+      padding: 100px 80px;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .section-tag::before { content: ''; display: block; width: 28px; height: 2px; background: var(--gold); border-radius: 2px; }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    h2 em { font-style: italic; color: var(--teal-light); }
+
+    /* ── ABOUT LAYOUT ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-main-img {
+      width: 100%;
+      height: 500px;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(13,59,59,.18);
+    }
+
+    .about-main-img .img-placeholder {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      font-size: 80px;
+    }
+
+    .about-floater {
+      position: absolute;
+      bottom: -28px;
+      right: -28px;
+      background: var(--gold);
+      border-radius: 16px;
+      padding: 24px 28px;
+      box-shadow: 0 16px 40px rgba(201,168,108,.35);
+    }
+
+    .about-floater-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--teal);
+    }
+
+    .about-floater-txt {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teal);
+      opacity: .8;
+    }
+
+    .about-corner-dot {
+      position: absolute;
+      top: -16px;
+      left: -16px;
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-pale);
+    }
+
+    .about-text p {
+      font-size: 15.5px;
+      line-height: 1.9;
+      color: #4A6060;
+      margin-bottom: 22px;
+    }
+
+    .about-text p:first-of-type {
+      font-size: 17px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: all .2s;
+    }
+
+    .about-feature:hover {
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px rgba(201,168,108,.12);
+    }
+
+    .about-feature-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .about-feature-title { font-size: 13.5px; font-weight: 700; color: var(--teal); margin-bottom: 3px; }
+    .about-feature-desc  { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+    /* ── SERVICES ── */
+    .services-section {
+      padding: 100px 80px;
+      background: var(--teal);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .services-section::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,108,.08) 0%, transparent 70%);
+    }
+
+    .services-section .section-tag { color: var(--gold-light); }
+    .services-section .section-tag::before { background: var(--gold-light); }
+    .services-section h2 { color: var(--white); }
+    .services-section h2 em { color: var(--gold-light); }
+
+    .services-intro {
+      font-size: 15.5px;
+      color: rgba(255,255,255,.65);
+      max-width: 560px;
+      line-height: 1.8;
+      margin-bottom: 56px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 34px 28px;
+      transition: all .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+
+    .service-card:hover {
+      background: rgba(255,255,255,.09);
+      border-color: rgba(201,168,108,.3);
+      transform: translateY(-4px);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icon {
+      font-size: 34px;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: 13.5px;
+      color: rgba(255,255,255,.58);
+      line-height: 1.8;
+    }
+
+    /* ── TEAM SECTION ── */
+    .team-section {
+      padding: 100px 80px;
+      background: var(--cream);
+    }
+
+    .team-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 70px;
+    }
+
+    .team-intro {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    .team-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all .28s;
+      position: relative;
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(13,59,59,.14);
+      border-color: var(--gold);
+    }
+
+    .team-card-img {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-avatar {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      position: relative;
+    }
+
+    .team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, #0D3B3B, #1A5252); }
+    .team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, #1A3A3A, #2E7070); }
+    .team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, #2A1A0A, #6B3D1A); }
+    .team-card:nth-child(4) .team-avatar { background: linear-gradient(135deg, #1A1A3A, #3A2E70); }
+
+    .team-role-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--teal);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .team-card-body {
+      padding: 24px 22px 28px;
+    }
+
+    .team-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .team-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .team-desc {
+      font-size: 13px;
+      color: #5A7070;
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .team-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .team-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--teal-mid);
+      background: rgba(46,112,112,.08);
+      border: 1px solid rgba(46,112,112,.2);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    /* ── CONTACT / FOOTER ── */
+    .contact-section {
+      padding: 80px;
+      background: var(--teal);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .contact-section h2 { color: var(--white); margin-bottom: 18px; }
+    .contact-section h2 em { color: var(--gold-light); }
+
+    .contact-text {
+      font-size: 15.5px;
+      color: rgba(255,255,255,.65);
+      line-height: 1.85;
+      margin-bottom: 36px;
+    }
+
+    .contact-infos { display: flex; flex-direction: column; gap: 16px; }
+
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .contact-info-icon {
+      width: 42px; height: 42px;
+      background: rgba(201,168,108,.15);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .contact-info-label { font-size: 11px; color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .08em; }
+    .contact-info-val   { font-size: 14.5px; font-weight: 600; color: var(--white); margin-top: 2px; }
+
+    /* User button panel */
+    .user-panel {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(201,168,108,.2);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .user-panel-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, var(--gold), #a87d42);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 20px;
+      box-shadow: 0 8px 28px rgba(201,168,108,.35);
+    }
+
+    .user-panel h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .user-panel p {
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      line-height: 1.75;
+      margin-bottom: 30px;
+    }
+
+    .user-panel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 38px;
+      background: var(--gold);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all .25s;
+      box-shadow: 0 6px 24px rgba(201,168,108,.35);
+      letter-spacing: .01em;
+    }
+
+    .user-panel-btn:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(201,168,108,.45);
+    }
+
+    /* FOOTER */
+    footer {
+      background: #071F1F;
+      padding: 30px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(201,168,108,.12);
+    }
+
+    .footer-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,.4);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,.4);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .footer-links a:hover { color: var(--gold-light); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1100px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-bg { clip-path: none; }
+      .hero-left { padding: 80px 40px 40px; }
+      .hero-right { display: none; }
+      .about-grid, .contact-section { grid-template-columns: 1fr; gap: 40px; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .section { padding: 70px 40px; }
+      .services-section, .team-section, .contact-section { padding: 70px 40px; }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      h1 { font-size: 36px; }
+      h2 { font-size: 28px; }
+      .hero-left { padding: 70px 20px 40px; }
+      .section { padding: 60px 20px; }
+      .team-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .services-section, .team-section { padding: 60px 20px; }
+      .contact-section { padding: 60px 20px; grid-template-columns: 1fr; }
+      footer { padding: 24px 20px; flex-direction: column; gap: 12px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">🦷</div>
+    <div class="nav-logo-text">
+      <div class="nav-logo-name">Cabinet Benali</div>
+      <div class="nav-logo-sub">Chirurgie Dentaire</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">À Propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#equipe">Notre Équipe</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="index.php" class="nav-cta">Espace Patient</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle hero-circle-1"></div>
+  <div class="hero-circle hero-circle-2"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Cabinet Dentaire à Tunis depuis 2005</div>
+    <h1>Votre <em>Sourire</em>,<br/>Notre Passion.</h1>
+    <p class="hero-desc">
+      Au Cabinet Dentaire Benali, nous conjuguons expertise médicale, technologies de pointe et approche humaine pour vous offrir des soins dentaires d'excellence dans un environnement chaleureux et rassurant.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">📅 Prendre Rendez-vous</a>
+      <a href="#services" class="btn-outline">✦ Nos Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">+15</div>
+        <div class="hero-stat-label">Années<br/>d'expérience</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3 200+</div>
+        <div class="hero-stat-label">Patients<br/>satisfaits</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">4</div>
+        <div class="hero-stat-label">Spécialistes<br/>dévoués</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-image-mosaic">
+      <div class="mosaic-card mosaic-card-1">
+        <div class="img-placeholder">🦷</div>
+      </div>
+      <div class="mosaic-card mosaic-card-2">
+        <div class="img-placeholder" style="background:linear-gradient(135deg,#1A5252,#2E7070);font-size:36px">😁</div>
+      </div>
+      <div class="mosaic-card mosaic-card-3">
+        <div class="img-placeholder" style="background:linear-gradient(135deg,#C9A86C,#8A6030);font-size:36px">⚕️</div>
+      </div>
+      <div class="mosaic-badge">
+        <div class="mosaic-badge-icon">⭐</div>
+        <div>
+          <div class="mosaic-badge-text">4.9 / 5 étoiles</div>
+          <div class="mosaic-badge-sub">+420 avis patients</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ À PROPOS ═══ -->
+<section class="section" id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap reveal">
+      <div class="about-main-img">
+        <div class="img-placeholder">🏥</div>
+      </div>
+      <div class="about-floater">
+        <div class="about-floater-num">+15</div>
+        <div class="about-floater-txt">ans d'excellence</div>
+      </div>
+      <div class="about-corner-dot"></div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-tag">À Propos du Cabinet</div>
+      <h2>Une Médecine Dentaire <em>Humaine</em> et Innovante</h2>
+
+      <p>Fondé en 2005 à Tunis, le Cabinet Dentaire Benali est né d'une conviction profonde : chaque patient mérite des soins de qualité irréprochable, dispensés avec bienveillance et professionnalisme.</p>
+
+      <p>Notre cabinet réunit une équipe pluridisciplinaire de quatre spécialistes passionnés, formés dans les meilleures institutions européennes et tunisiennes. Ensemble, nous couvrons l'intégralité du spectre des soins bucco-dentaires : de la prévention à la chirurgie implantaire, en passant par l'orthodontie, l'esthétique dentaire et les soins pédiatriques.</p>
+
+      <p>Nous investissons continuellement dans les technologies les plus récentes — radiographie 3D, scanner intra-oral, laser dentaire — pour garantir des diagnostics précis et des traitements moins invasifs. Notre priorité absolue reste votre confort et votre sécurité, dans un environnement stérilisé aux normes européennes les plus strictes.</p>
+
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">🔬</div>
+          <div>
+            <div class="about-feature-title">Technologie de Pointe</div>
+            <div class="about-feature-desc">Scanner 3D, laser dentaire & radiographie numérique</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🛡️</div>
+          <div>
+            <div class="about-feature-title">Hygiène Certifiée</div>
+            <div class="about-feature-desc">Protocoles de stérilisation aux normes européennes</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">💬</div>
+          <div>
+            <div class="about-feature-title">Écoute & Conseil</div>
+            <div class="about-feature-desc">Consultation personnalisée et plan de traitement détaillé</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">🏆</div>
+          <div>
+            <div class="about-feature-title">Certifications</div>
+            <div class="about-feature-desc">Membres de la Société Tunisienne de Chirurgie Dentaire</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services-section" id="services">
+  <div class="section-tag">Ce Que Nous Proposons</div>
+  <h2>Des Soins <em>Complets</em> pour Toute la Famille</h2>
+  <p class="services-intro">
+    De la simple consultation préventive aux interventions chirurgicales complexes, notre équipe prend en charge l'ensemble de vos besoins bucco-dentaires avec expertise et délicatesse.
+  </p>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🦷</span>
+      <div class="service-title">Soins Conservateurs</div>
+      <p class="service-desc">Détartrage, polissage, traitement des caries et soins endodontiques (dévitalisations) réalisés sous anesthésie locale pour votre confort optimal.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">✨</span>
+      <div class="service-title">Esthétique Dentaire</div>
+      <p class="service-desc">Blanchiment, facettes en porcelaine, remodelage du sourire et composite dentaire pour révéler le sourire dont vous avez toujours rêvé.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🔩</span>
+      <div class="service-title">Implantologie</div>
+      <p class="service-desc">Pose d'implants dentaires en titane avec bilan 3D préopératoire, solution durable et naturelle pour remplacer les dents manquantes.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">😬</span>
+      <div class="service-title">Orthodontie</div>
+      <p class="service-desc">Appareils fixes, gouttières transparentes et traitements orthopédiques pour enfants et adultes, avec suivi régulier et personnalisé.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🧒</span>
+      <div class="service-title">Dentisterie Pédiatrique</div>
+      <p class="service-desc">Un environnement rassurant et une approche douce pour les enfants dès le premier âge, avec prévention, fluoration et éducation à l'hygiène.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🫦</span>
+      <div class="service-title">Parodontologie</div>
+      <p class="service-desc">Traitement des maladies des gencives, chirurgie parodontale et maintenance pour préserver la santé de vos tissus de soutien dentaire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ÉQUIPE ═══ -->
+<section class="team-section" id="equipe">
+  <div class="team-header reveal">
+    <div class="section-tag" style="justify-content:center">Notre Équipe Médicale</div>
+    <h2>Quatre <em>Experts</em> à Votre Service</h2>
+    <p class="team-intro">
+      Chacun de nos praticiens a été sélectionné pour ses compétences exceptionnelles, sa rigueur scientifique et sa capacité à créer une relation de confiance durable avec ses patients.
+    </p>
+  </div>
+
+  <div class="team-grid">
+
+    <!-- MEMBER 1 -->
+    <div class="team-card reveal">
+      <div class="team-card-img">
+        <div class="team-avatar">👨‍⚕️</div>
+        <div class="team-role-badge">Fondateur & Directeur</div>
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Karim Benali</div>
+        <div class="team-title">Chirurgien Dentiste – Chef de Cabinet</div>
+        <p class="team-desc">
+          Diplômé de la Faculté de Médecine Dentaire de Tunis et titulaire d'un master en implantologie de Paris VII, le Dr. Benali dirige le cabinet depuis sa fondation en 2005. Fort de vingt ans de pratique clinique intensive, il supervise l'ensemble des plans de traitement complexes et assure la coordination interdisciplinaire de l'équipe. Son approche, alliant rigueur scientifique et écoute active, a bâti la réputation d'excellence du cabinet.
+        </p>
+        <div class="team-tags">
+          <span class="team-tag">Implantologie</span>
+          <span class="team-tag">Chirurgie orale</span>
+          <span class="team-tag">Parodontologie</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBER 2 -->
+    <div class="team-card reveal">
+      <div class="team-card-img">
+        <div class="team-avatar">👩‍⚕️</div>
+        <div class="team-role-badge">Spécialiste Orthodontie</div>
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Sana Ferchichi</div>
+        <div class="team-title">Orthodontiste – Spécialiste Adulte & Enfant</div>
+        <p class="team-desc">
+          Après un cursus spécialisé en orthodontie à Lyon, la Dr. Ferchichi a intégré le cabinet en 2012 avec une mission claire : transformer les sourires désalignés en sourires épanouis. Elle maîtrise aussi bien les appareils multibagues traditionnels que les gouttières invisibles de dernière génération (aligneurs). Son sens pédagogique et sa patience légendaire font d'elle la praticienne préférée des plus jeunes patients du cabinet.
+        </p>
+        <div class="team-tags">
+          <span class="team-tag">Orthodontie fixe</span>
+          <span class="team-tag">Gouttières claires</span>
+          <span class="team-tag">Orthopédie</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBER 3 -->
+    <div class="team-card reveal">
+      <div class="team-card-img">
+        <div class="team-avatar">👨‍⚕️</div>
+        <div class="team-role-badge">Spécialiste Esthétique</div>
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Yassine Trabelsi</div>
+        <div class="team-title">Dentiste Esthétique & Prothésiste</div>
+        <p class="team-desc">
+          Passionné par l'intersection entre art et médecine, le Dr. Trabelsi s'est formé en dentisterie esthétique avancée à Barcelone et Rome. Il est le référent du cabinet pour tout ce qui touche à l'harmonie du sourire : conception numérique du sourire (DSD), facettes ultra-fines en céramique, couronnes céramiques sans métal et prothèses sur implants. Sa sensibilité artistique lui permet de concevoir des résultats naturels et personnalisés pour chaque patient.
+        </p>
+        <div class="team-tags">
+          <span class="team-tag">Facettes</span>
+          <span class="team-tag">Couronne céramique</span>
+          <span class="team-tag">Design sourire</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEMBER 4 -->
+    <div class="team-card reveal">
+      <div class="team-card-img">
+        <div class="team-avatar">👩‍⚕️</div>
+        <div class="team-role-badge">Pédodontiste</div>
+      </div>
+      <div class="team-card-body">
+        <div class="team-name">Dr. Amira Khalil</div>
+        <div class="team-title">Dentiste Pédiatrique & Préventive</div>
+        <p class="team-desc">
+          Spécialisée en dentisterie pédiatrique à l'Université de Montréal, la Dr. Khalil a rejoint l'équipe en 2018. Elle consacre son activité aux enfants de 18 mois à 16 ans, avec une approche centrée sur la prévention, le dépistage précoce et la désensibilisation à la peur du dentiste. Elle anime également des ateliers d'éducation à l'hygiène dentaire dans les écoles partenaires et élabore des programmes de fluoration et de sealants adaptés à chaque enfant.
+        </p>
+        <div class="team-tags">
+          <span class="team-tag">Pédodontie</span>
+          <span class="team-tag">Prévention</span>
+          <span class="team-tag">Fluoration</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ CONTACT + USER BTN ═══ -->
+<section class="contact-section" id="contact">
+  <div class="reveal">
+    <div class="section-tag" style="color:var(--gold-light)">
+      <span style="display:block;width:28px;height:2px;background:var(--gold-light);border-radius:2px"></span>
+      Nous Rejoindre
+    </div>
+    <h2 style="color:var(--white)">Prenez <em>Rendez-vous</em><br/>Dès Aujourd'hui</h2>
+    <p class="contact-text">
+      Notre secrétariat est disponible du lundi au vendredi de 8h à 19h, et le samedi de 9h à 14h. N'hésitez pas à nous appeler, nous écrire ou à utiliser notre espace en ligne pour gérer vos rendez-vous et consulter votre dossier médical.
+    </p>
+    <div class="contact-infos">
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📍</div>
+        <div>
+          <div class="contact-info-label">Adresse</div>
+          <div class="contact-info-val">12, Rue Ibn Khaldoun, Tunis 1000</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">📞</div>
+        <div>
+          <div class="contact-info-label">Téléphone</div>
+          <div class="contact-info-val">+216 71 234 567</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">✉️</div>
+        <div>
+          <div class="contact-info-label">Email</div>
+          <div class="contact-info-val">contact@cabinet-benali.tn</div>
+        </div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-icon">🕐</div>
+        <div>
+          <div class="contact-info-label">Horaires</div>
+          <div class="contact-info-val">Lun – Ven : 8h00 – 19h00 &nbsp;|&nbsp; Sam : 9h00 – 14h00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- USER BUTTON PANEL -->
+  <div class="user-panel reveal">
+    <div class="user-panel-icon">👤</div>
+    <h3>Espace Utilisateur</h3>
+    <p>
+      Accédez à votre espace personnel sécurisé pour consulter vos rendez-vous, télécharger vos ordonnances, suivre l'évolution de vos traitements et communiquer directement avec votre praticien.
+    </p>
+    <a href="index.php" class="user-panel-btn">
+      Accéder à Mon Espace &nbsp;→
+    </a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-copy">© 2026 Cabinet Dentaire Benali — Tous droits réservés</div>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Confidentialité</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
